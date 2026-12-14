@@ -1,23 +1,27 @@
-using System;
+namespace Cse210.Week03.Fractions;
 
-class Program
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
-        Fraction fraction1 = new Fraction();
-        Console.WriteLine(fraction1.GetFractionString());
-        Console.WriteLine(fraction1.GetDecimalValue());
+        Fraction[] fractions =
+        {
+            new Fraction(),
+            new Fraction(5),
+            new Fraction(3, 4),
+            new Fraction(1, 3),
+        };
 
-        Fraction fraction2 = new Fraction(5);
-        Console.WriteLine(fraction2.GetFractionString());
-        Console.WriteLine(fraction2.GetDecimalValue());
+        foreach (Fraction fraction in fractions)
+        {
+            Console.WriteLine(fraction.GetFractionString());
+            Console.WriteLine(fraction.GetDecimalValue());
+        }
 
-        Fraction fraction3 = new Fraction(3, 4);
-        Console.WriteLine(fraction3.GetFractionString());
-        Console.WriteLine(fraction3.GetDecimalValue());
-
-        Fraction fraction4 = new Fraction(1, 3);
-        Console.WriteLine(fraction4.GetFractionString());
-        Console.WriteLine(fraction4.GetDecimalValue());
+        // Getters and setters change the value after construction.
+        Fraction changed = new Fraction();
+        changed.SetTop(7);
+        changed.SetBottom(8);
+        Console.WriteLine($"{changed.GetTop()}/{changed.GetBottom()} = {changed.GetDecimalValue()}");
     }
 }

@@ -1,3 +1,5 @@
+namespace Cse210.Week06.EternalQuest;
+
 public class SimpleGoal : Goal
 {
     private bool _isComplete;
@@ -10,7 +12,7 @@ public class SimpleGoal : Goal
     {
         _isComplete = false;
     }
-    
+
     public SimpleGoal(
         string shortName,
         string description,

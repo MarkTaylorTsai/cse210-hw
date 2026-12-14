@@ -1,4 +1,6 @@
-public class Shape
+namespace Cse210.Week06.Shapes;
+
+public abstract class Shape
 {
     private string _color;
 
@@ -17,8 +19,5 @@ public class Shape
         _color = color;
     }
 
-    public virtual double GetArea()
-    {
-        return 0;
-    }
+    public abstract double GetArea();
 }

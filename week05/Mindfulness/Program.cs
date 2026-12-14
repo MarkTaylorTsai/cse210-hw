@@ -1,15 +1,16 @@
-using System;
-using System.Threading;
+using Cse210.Common;
 
-class Program
+namespace Cse210.Week05.Mindfulness;
+
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
         string choice = "";
 
         while (choice != "4")
         {
-            Console.Clear();
+            ConsoleInput.Clear();
 
             Console.WriteLine("Menu Options:");
             Console.WriteLine("  1. Start breathing activity");
@@ -17,9 +18,7 @@ class Program
             Console.WriteLine("  3. Start listing activity");
             Console.WriteLine("  4. Quit");
 
-            Console.Write("Select a choice from the menu: ");
-
-            choice = Console.ReadLine();
+            choice = ConsoleInput.ReadLine("Select a choice from the menu: ").Trim();
 
             if (choice == "1")
             {

@@ -1,47 +1,27 @@
-using System;
+using Cse210.Common;
 
-class Program
+namespace Cse210.Week01.Exercise5;
+
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
-
         DisplayWelcome();
 
         string name = PromptUserName();
         int number = PromptUserNumber();
 
-        int squaredNumber = SquareNumber(number);
+        long squaredNumber = MathFunctions.SquareNumber(number);
 
         DisplayResult(name, squaredNumber);
     }
-    
-    static void DisplayWelcome()
-    {
-        Console.WriteLine("Welcome to the program!");
-    }
 
-    static string PromptUserName()
-    {
-        Console.Write("Please enter your name: ");
-        string name = Console.ReadLine();
-        return name;
-    }
+    private static void DisplayWelcome() => Console.WriteLine("Welcome to the program!");
 
-    static int PromptUserNumber()
-    {
-        Console.Write("Please enter your favorite number: ");
-        int number = int.Parse(Console.ReadLine());
-        return number;
-    }
+    private static string PromptUserName() => ConsoleInput.ReadLine("Please enter your name: ").Trim();
 
-    static int SquareNumber(int number)
-    {
-        int square = number * number;
-        return square;
-    }
+    private static int PromptUserNumber() => ConsoleInput.ReadInt("Please enter your favorite number: ");
 
-    static void DisplayResult(string name, int square)
-    {
+    private static void DisplayResult(string name, long square) =>
         Console.WriteLine($"{name}, the square of your number is {square}");
-    }
 }

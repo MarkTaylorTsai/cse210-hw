@@ -1,3 +1,5 @@
+namespace Cse210.Week06.EternalQuest;
+
 public abstract class Goal
 {
     private string _shortName;
@@ -33,7 +35,7 @@ public abstract class Goal
     public virtual string GetDetailsString()
     {
         return $"{_shortName} ({_description})";
-        
+
     }
 
     public abstract string GetStringRepresentation();

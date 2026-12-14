@@ -1,4 +1,4 @@
-using System;
+namespace Cse210.Week07.ExerciseTracking;
 
 public class Cycling : Activity
 {
@@ -7,6 +7,7 @@ public class Cycling : Activity
     public Cycling(DateTime date, int minutes, double speed)
         : base(date, minutes)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(speed);
         _speed = speed;
     }
 

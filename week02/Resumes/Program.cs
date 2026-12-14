@@ -1,8 +1,8 @@
-using System;
+namespace Cse210.Week02.Resumes;
 
-class Program
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
         Job job1 = new Job();
         job1._company = "Microsoft";
@@ -12,7 +12,7 @@ class Program
 
         Job job2 = new Job();
         job2._company = "Apple";
-        job2._jobTitle = "Manager ";
+        job2._jobTitle = "Manager";
         job2._startYear = 2022;
         job2._endYear = 2023;
 

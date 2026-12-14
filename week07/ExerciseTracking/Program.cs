@@ -1,9 +1,8 @@
-using System;
-using System.Collections.Generic;
+namespace Cse210.Week07.ExerciseTracking;
 
-class Program
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
         List<Activity> activities = new List<Activity>();
 

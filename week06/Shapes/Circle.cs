@@ -1,3 +1,5 @@
+namespace Cse210.Week06.Shapes;
+
 public class Circle : Shape
 {
     private double _radius;

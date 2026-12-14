@@ -1,4 +1,4 @@
-using System;
+namespace Cse210.Week07.ExerciseTracking;
 
 public class Running : Activity
 {
@@ -7,6 +7,7 @@ public class Running : Activity
     public Running(DateTime date, int minutes, double distance)
         : base(date, minutes)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(distance);
         _distance = distance;
     }
 

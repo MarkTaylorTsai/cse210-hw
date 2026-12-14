@@ -1,3 +1,5 @@
+namespace Cse210.Week04.YouTubeVideos;
+
 public class Comment
 {
     public string _name;
@@ -9,8 +11,10 @@ public class Comment
         _text = text;
     }
 
+    public string GetDisplayText() => $"{_name}: {_text}";
+
     public void Display()
     {
-        Console.WriteLine($"{_name}: {_text}");
+        Console.WriteLine(GetDisplayText());
     }
 }

@@ -1,6 +1,8 @@
+namespace Cse210.Week03.ScriptureMemorizer;
+
 public class Word
 {
-    private string _text;
+    private readonly string _text;
     private bool _isHidden;
 
     public Word(string text)
@@ -14,7 +16,7 @@ public class Word
         _isHidden = true;
     }
 
-    public void  Show()
+    public void Show()
     {
         _isHidden = false;
     }
@@ -24,13 +26,17 @@ public class Word
         return _isHidden;
     }
 
+    /// <summary>
+    /// Returns the word, or underscores in place of its letters when hidden.
+    /// Punctuation stays visible so the reader keeps the sentence shape.
+    /// </summary>
     public string GetDisplayText()
     {
-        if (_isHidden)
+        if (!_isHidden)
         {
-            return new string('_', _text.Length);
+            return _text;
         }
 
-        return _text;
+        return new string(_text.Select(c => char.IsLetterOrDigit(c) ? '_' : c).ToArray());
     }
 }

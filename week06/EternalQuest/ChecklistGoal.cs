@@ -1,3 +1,5 @@
+namespace Cse210.Week06.EternalQuest;
+
 public class ChecklistGoal : Goal
 {
     private int _amountCompleted;
@@ -10,11 +12,8 @@ public class ChecklistGoal : Goal
         int points,
         int target,
         int bonus
-    ) : base(shortName, description, points)
+    ) : this(shortName, description, points, target, bonus, 0)
     {
-        _amountCompleted = 0;
-        _target = target;
-        _bonus = bonus;
     }
 
     public ChecklistGoal(
@@ -26,6 +25,8 @@ public class ChecklistGoal : Goal
         int amountCompleted
     ) : base(shortName, description, points)
     {
+        ArgumentOutOfRangeException.ThrowIfLessThan(target, 1);
+        ArgumentOutOfRangeException.ThrowIfNegative(amountCompleted);
         _target = target;
         _bonus = bonus;
         _amountCompleted = amountCompleted;

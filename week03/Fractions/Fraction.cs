@@ -1,27 +1,26 @@
-using System;
+namespace Cse210.Week03.Fractions;
 
 public class Fraction
 {
     private int _top;
     private int _bottom;
 
-    
     public Fraction()
     {
         _top = 1;
         _bottom = 1;
     }
 
-    public Fraction(int top)
+    public Fraction(int wholeNumber)
     {
-        _top = top;
+        _top = wholeNumber;
         _bottom = 1;
     }
 
     public Fraction(int top, int bottom)
     {
         _top = top;
-        _bottom = bottom;
+        SetBottom(bottom);
     }
 
     public int GetTop()
@@ -41,6 +40,11 @@ public class Fraction
 
     public void SetBottom(int bottom)
     {
+        if (bottom == 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(bottom), "The bottom of a fraction cannot be zero.");
+        }
+
         _bottom = bottom;
     }
 

@@ -1,13 +1,15 @@
-using System;
 using System.Globalization;
+
+namespace Cse210.Week07.ExerciseTracking;
 
 public abstract class Activity
 {
     private DateTime _date;
     private int _minutes;
 
-    public Activity(DateTime date, int minutes)
+    protected Activity(DateTime date, int minutes)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(minutes);
         _date = date;
         _minutes = minutes;
     }
@@ -17,10 +19,13 @@ public abstract class Activity
         return _minutes;
     }
 
+    /// <summary>Distance in miles.</summary>
     public abstract double GetDistance();
 
+    /// <summary>Speed in miles per hour.</summary>
     public abstract double GetSpeed();
 
+    /// <summary>Pace in minutes per mile.</summary>
     public abstract double GetPace();
 
     public virtual string GetSummary()

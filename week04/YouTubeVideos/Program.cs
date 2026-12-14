@@ -1,8 +1,8 @@
-using System;
+namespace Cse210.Week04.YouTubeVideos;
 
-class Program
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
         Video video1 = new Video("Learning C#", "Mark", 420);
         video1.AddComment(new Comment("Amy", "Great video!"));

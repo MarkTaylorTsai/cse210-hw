@@ -1,12 +1,11 @@
-using System;
-using System.Collections.Generic;
+using Cse210.Common;
+
+namespace Cse210.Week05.Mindfulness;
 
 public class ReflectingActivity : Activity
 {
-    private List<string> _prompts;
-    private List<string> _questions;
-
-    private Random _random;
+    private readonly PromptBag _prompts;
+    private readonly PromptBag _questions;
 
     public ReflectingActivity()
         : base(
@@ -14,17 +13,15 @@ public class ReflectingActivity : Activity
             "This activity will help you reflect on times in your life when you have shown strength and resilience. This will help you recognize the power you have and how you can use it in other aspects of your life."
         )
     {
-        _random = new Random();
-
-        _prompts = new List<string>
+        _prompts = new PromptBag(new List<string>
         {
             "Think of a time when you stood up for someone else.",
             "Think of a time when you did something really difficult.",
             "Think of a time when you helped someone in need.",
-            "Think of a time when you did something truly selfless."
-        };
+            "Think of a time when you did something truly selfless.",
+        });
 
-        _questions = new List<string>
+        _questions = new PromptBag(new List<string>
         {
             "Why was this experience meaningful to you?",
             "Have you ever done anything like this before?",
@@ -34,22 +31,18 @@ public class ReflectingActivity : Activity
             "What is your favorite thing about this experience?",
             "What could you learn from this experience that applies to other situations?",
             "What did you learn about yourself through this experience?",
-            "How can you keep this experience in mind in the future?"
-        };
+            "How can you keep this experience in mind in the future?",
+        });
     }
 
     public string GetRandomPrompt()
     {
-        int index = _random.Next(_prompts.Count);
-
-        return _prompts[index];
+        return _prompts.Next();
     }
 
     public string GetRandomQuestion()
     {
-        int index = _random.Next(_questions.Count);
-
-        return _questions[index];
+        return _questions.Next();
     }
 
     public void Run()
@@ -57,7 +50,7 @@ public class ReflectingActivity : Activity
         DisplayStartingMessage();
 
         Console.WriteLine();
-        Console.WriteLine("Consider tje following prompt: ");
+        Console.WriteLine("Consider the following prompt: ");
         Console.WriteLine();
 
         Console.WriteLine($"--- {GetRandomPrompt()}");
@@ -65,7 +58,7 @@ public class ReflectingActivity : Activity
         Console.WriteLine();
         Console.WriteLine("When you have something in mind, press enter to continue.");
 
-        Console.ReadLine();
+        ConsoleInput.ReadLine();
 
         Console.WriteLine("Now ponder on each of the following questions as they relate to this experience.");
 
@@ -88,6 +81,6 @@ public class ReflectingActivity : Activity
             Console.WriteLine();
         }
 
-        DisplayEnddingMessage();
+        DisplayEndingMessage();
     }
 }
