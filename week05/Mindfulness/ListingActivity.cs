@@ -1,11 +1,10 @@
-using System;
-using System.Collections.Generic;
+using Cse210.Common;
+
+namespace Cse210.Week05.Mindfulness;
 
 public class ListingActivity : Activity
 {
-    private List<string> _promots;
-    
-    private Random _random;
+    private readonly PromptBag _prompts;
 
     public ListingActivity()
         : base(
@@ -13,23 +12,19 @@ public class ListingActivity : Activity
             "This activity will help you reflect on the good things in your life by having you list as many things as you can in a certain area."
         )
     {
-        _random = new Random();
-
-        _promots = new List<string>
+        _prompts = new PromptBag(new List<string>
         {
             "Who are people that you appreciate?",
             "What are personal strengths of yours?",
             "Who are people that you have helped this week?",
             "When have you felt the Holy Ghost this month?",
-            "Who are some of your personal heroes?"
-        };
+            "Who are some of your personal heroes?",
+        });
     }
 
     public string GetRandomPrompt()
     {
-        int index = _random.Next(_promots.Count);
-
-        return _promots[index];
+        return _prompts.Next();
     }
 
     public void Run()
@@ -42,7 +37,7 @@ public class ListingActivity : Activity
         Console.WriteLine();
 
         Console.WriteLine($"--- {GetRandomPrompt()} ---");
-        
+
 
         Console.WriteLine();
 
@@ -55,9 +50,7 @@ public class ListingActivity : Activity
 
         while (DateTime.Now < endTime)
         {
-            Console.Write("> ");
-
-            Console.ReadLine();
+            ConsoleInput.ReadLine("> ");
 
             count++;
         }
@@ -65,6 +58,6 @@ public class ListingActivity : Activity
         Console.WriteLine();
         Console.WriteLine($"You listed {count} items!");
 
-        DisplayEnddingMessage();
+        DisplayEndingMessage();
     }
 }

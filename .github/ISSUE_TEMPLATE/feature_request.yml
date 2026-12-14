@@ -1,0 +1,14 @@
+name: Feature request
+description: Suggest an improvement or a stretch challenge.
+labels: [enhancement]
+body:
+  - type: input
+    id: assignment
+    attributes:
+      label: Assignment
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should it do?
+    validations:
+      required: true

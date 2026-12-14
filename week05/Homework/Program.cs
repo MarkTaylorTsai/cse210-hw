@@ -1,10 +1,10 @@
-using System;
+namespace Cse210.Week05.Homework;
 
-class Program
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
-        Assignment assignment = 
+        Assignment assignment =
             new Assignment(
                 "Samuel Bennett",
                 "Multiplication"
@@ -14,7 +14,7 @@ class Program
 
         Console.WriteLine();
 
-        MathAssignment mathAssignment = 
+        MathAssignment mathAssignment =
             new MathAssignment(
                 "Roberto Rodriguez",
                 "Fractions",

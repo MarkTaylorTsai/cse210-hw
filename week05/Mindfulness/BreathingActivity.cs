@@ -1,4 +1,4 @@
-using System;
+namespace Cse210.Week05.Mindfulness;
 
 public class BreathingActivity : Activity
 {
@@ -32,6 +32,6 @@ public class BreathingActivity : Activity
             Console.WriteLine();
         }
 
-        DisplayEnddingMessage();
+        DisplayEndingMessage();
     }
 }

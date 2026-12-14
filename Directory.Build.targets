@@ -1,0 +1,6 @@
+<Project>
+  <!-- Console programs share one small, tested input helper. -->
+  <ItemGroup Condition="'$(OutputType)' == 'Exe' and '$(IsTestProject)' != 'true'">
+    <Compile Include="$(MSBuildThisFileDirectory)shared/ConsoleInput.cs" Link="Shared/ConsoleInput.cs" />
+  </ItemGroup>
+</Project>

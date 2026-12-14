@@ -1,9 +1,12 @@
-using System.Collections.Generic;
+namespace Cse210.Week04.OnlineOrdering;
 
 public class Order
 {
-    private List<Product> _products = new List<Product>();
-    private Customer _customer;
+    public const decimal UsaShippingCost = 5m;
+    public const decimal InternationalShippingCost = 35m;
+
+    private readonly List<Product> _products = new List<Product>();
+    private readonly Customer _customer;
 
     public Order(Customer customer)
     {
@@ -15,36 +18,19 @@ public class Order
         _products.Add(product);
     }
 
-    public double CalculateTotalCost()
+    public decimal GetShippingCost()
     {
-        double total = 0;
+        return _customer.IsInUSA() ? UsaShippingCost : InternationalShippingCost;
+    }
 
-        foreach (Product product in _products)
-        {
-            total += product.GetTotalCost();
-        }
-
-        if (_customer.IsInUSA())
-        {
-            total += 5;
-        }
-        else
-        {
-            total += 35;
-        }
-
-        return total;
+    public decimal CalculateTotalCost()
+    {
+        return _products.Sum(product => product.GetTotalCost()) + GetShippingCost();
     }
 
     public string GetPackingLabel()
     {
-        string label = "";
-        foreach (Product product in _products)
-        {
-            label += $"{product.GetName()} - {product.GetProductId()}\n";
-        }
-
-        return label;
+        return string.Join("\n", _products.Select(product => $"{product.GetName()} - {product.GetProductId()}"));
     }
 
     public string GetShippingLabel()

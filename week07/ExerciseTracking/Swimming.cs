@@ -1,4 +1,4 @@
-using System;
+namespace Cse210.Week07.ExerciseTracking;
 
 public class Swimming : Activity
 {
@@ -7,11 +7,13 @@ public class Swimming : Activity
     public Swimming(DateTime date, int minutes, int laps)
         : base(date, minutes)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(laps);
         _laps = laps;
     }
 
     public override double GetDistance()
     {
+        // Each lap is 50 meters; 1 km is about 0.62 miles.
         return _laps * 50.0 / 1000 * 0.62;
     }
 

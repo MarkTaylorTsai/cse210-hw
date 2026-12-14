@@ -1,32 +1,29 @@
-using System;
+using Cse210.Common;
 
-class Program
+namespace Cse210.Week01.Exercise3;
+
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
-        Random randomGenerator = new Random();
-        int magicNumber = randomGenerator.Next(1, 101);
-
-        int guess = 0;
-
-        while (guess != magicNumber)
+        string playAgain = "yes";
+        while (playAgain.Equals("yes", StringComparison.OrdinalIgnoreCase))
         {
-            Console.Write("What is your guess? ");
-            guess = int.Parse(Console.ReadLine());
-            if (guess > magicNumber)
+            int magicNumber = Random.Shared.Next(GuessingGame.Min, GuessingGame.Max + 1);
+            int guesses = 0;
+            GuessResult result;
+
+            do
             {
-                Console.WriteLine("Lower");
+                int guess = ConsoleInput.ReadInt("What is your guess? ", GuessingGame.Min, GuessingGame.Max);
+                guesses++;
+                result = GuessingGame.Evaluate(guess, magicNumber);
+                Console.WriteLine(GuessingGame.Describe(result));
             }
-            else if (guess < magicNumber)
-            {
-                Console.WriteLine("Higher");
-            }
-            else
-            {
-                Console.WriteLine("You guessed it!");
-                break;
-            }
-            
+            while (result != GuessResult.Correct);
+
+            Console.WriteLine($"It took you {guesses} {(guesses == 1 ? "guess" : "guesses")}.");
+            playAgain = ConsoleInput.ReadLine("Do you want to play again? (yes/no) ").Trim();
         }
     }
 }

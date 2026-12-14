@@ -1,10 +1,12 @@
+namespace Cse210.Week06.EternalQuest;
+
 public class EternalGoal : Goal
 {
     public EternalGoal(
         string shortName,
         string description,
         int points
-    ) : base(shortName, description, points) 
+    ) : base(shortName, description, points)
     {
     }
 

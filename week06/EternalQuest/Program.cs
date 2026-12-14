@@ -1,8 +1,8 @@
-using System;
+namespace Cse210.Week06.EternalQuest;
 
-class Program
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
         GoalManager manager = new GoalManager();
 

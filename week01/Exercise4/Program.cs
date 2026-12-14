@@ -1,41 +1,41 @@
-using System;
+using Cse210.Common;
 
-class Program
+namespace Cse210.Week01.Exercise4;
+
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
-        List<int> numbers = new List<int>();
-        Console.Write("Enter number: ");
-        int number = int.Parse(Console.ReadLine());
-        while (number != 0 )
+        Console.WriteLine("Enter a list of numbers, type 0 when finished.");
+
+        var numbers = new List<int>();
+        int number = ConsoleInput.ReadInt("Enter number: ");
+        while (number != 0)
         {
             numbers.Add(number);
-            Console.Write("Enter number: ");
-            number = int.Parse(Console.ReadLine());
+            number = ConsoleInput.ReadInt("Enter number: ");
         }
 
-        int sum = 0;
-        foreach (int num in numbers)
+        if (numbers.Count == 0)
         {
-            sum += num;
+            Console.WriteLine("No numbers were entered.");
+            return;
         }
 
-        Console.WriteLine($"The sum of the numbers is {sum}");
+        var stats = new NumberStats(numbers);
+        Console.WriteLine($"The sum is: {stats.Sum}");
+        Console.WriteLine($"The average is: {stats.Average:0.###}");
+        Console.WriteLine($"The largest number is: {stats.Largest}");
 
-        double average = (double)sum / numbers.Count;
-        Console.WriteLine($"The average of the numbers is {average:0.##}");
-        
-        int largest = numbers[0];
-        foreach (int num in numbers)
+        if (stats.SmallestPositive is int smallestPositive)
         {
-            if (largest < num)
-            {
-                largest = num;
-            }
+            Console.WriteLine($"The smallest positive number is: {smallestPositive}");
         }
 
-        Console.WriteLine($"The largest number is {largest}");
-
-
+        Console.WriteLine("The sorted list is:");
+        foreach (int value in stats.Sorted)
+        {
+            Console.WriteLine(value);
+        }
     }
 }

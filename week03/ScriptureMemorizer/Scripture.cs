@@ -1,54 +1,46 @@
+namespace Cse210.Week03.ScriptureMemorizer;
+
 public class Scripture
 {
-    private Reference _reference;
-    private List<Word> _words;
+    private readonly Reference _reference;
+    private readonly List<Word> _words;
+    private readonly Random _random;
 
-    public Scripture(Reference reference, string text)
+    public Scripture(Reference reference, string text, Random? random = null)
     {
         _reference = reference;
-        _words = new List<Word>();
-
-        string[] words = text.Split(' ');
-
-        foreach (String word in words)
-        {
-            _words.Add(new Word(word));
-        }
+        _random = random ?? Random.Shared;
+        _words = text
+            .Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(word => new Word(word))
+            .ToList();
     }
 
+    /// <summary>
+    /// Hides up to <paramref name="numberToHide"/> words that are still visible,
+    /// so every press of Enter makes progress.
+    /// </summary>
     public void HideRandomWords(int numberToHide)
     {
-        Random random = new Random();
+        List<Word> visibleWords = _words.Where(word => !word.IsHidden()).ToList();
+        int count = Math.Min(numberToHide, visibleWords.Count);
 
-        for (int i = 0; i < numberToHide; i++)
+        for (int i = 0; i < count; i++)
         {
-            int index = random.Next(_words.Count);
-            _words[index].Hide();
+            int index = _random.Next(visibleWords.Count);
+            visibleWords[index].Hide();
+            visibleWords.RemoveAt(index);
         }
     }
 
     public string GetDisplayText()
     {
-        string text = _reference.GetDisplayText() + "\n";
-
-        foreach (Word word in _words)
-        {
-            text += word.GetDisplayText() +" ";
-        }
-
-        return text;
+        string words = string.Join(" ", _words.Select(word => word.GetDisplayText()));
+        return $"{_reference.GetDisplayText()} {words}";
     }
 
     public bool IsCompletelyHidden()
     {
-        foreach (Word word in _words)
-        {
-            if (!word.IsHidden())
-            {
-                return false;
-            }
-        }
-
-        return true;
+        return _words.All(word => word.IsHidden());
     }
 }

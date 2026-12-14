@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../week01/Exercise1/Exercise1.csproj" />
+    <ProjectReference Include="../../week01/Exercise2/Exercise2.csproj" />
+    <ProjectReference Include="../../week01/Exercise3/Exercise3.csproj" />
+    <ProjectReference Include="../../week01/Exercise4/Exercise4.csproj" />
+    <ProjectReference Include="../../week01/Exercise5/Exercise5.csproj" />
+    <ProjectReference Include="../../week02/Journal/Journal.csproj" />
+    <ProjectReference Include="../../week02/Resumes/Resumes.csproj" />
+    <ProjectReference Include="../../week03/Fractions/Fractions.csproj" />
+    <ProjectReference Include="../../week03/ScriptureMemorizer/ScriptureMemorizer.csproj" />
+    <ProjectReference Include="../../week04/OnlineOrdering/OnlineOrdering.csproj" />
+    <ProjectReference Include="../../week04/YouTubeVideos/YouTubeVideos.csproj" />
+    <ProjectReference Include="../../week05/Homework/Homework.csproj" />
+    <ProjectReference Include="../../week05/Mindfulness/Mindfulness.csproj" />
+    <ProjectReference Include="../../week06/EternalQuest/EternalQuest.csproj" />
+    <ProjectReference Include="../../week06/Shapes/Shapes.csproj" />
+    <ProjectReference Include="../../week07/ExerciseTracking/ExerciseTracking.csproj" />
+  </ItemGroup>
+
+</Project>

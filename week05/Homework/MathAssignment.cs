@@ -1,3 +1,5 @@
+namespace Cse210.Week05.Homework;
+
 public class MathAssignment : Assignment
 {
     private string _section;
@@ -6,7 +8,7 @@ public class MathAssignment : Assignment
     public MathAssignment(
         string studentName,
         string topic,
-        string section, 
+        string section,
         string problems
         ) : base(studentName, topic)
     {

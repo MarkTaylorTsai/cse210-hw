@@ -1,16 +1,31 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
+using Cse210.Common;
+
+namespace Cse210.Week06.EternalQuest;
 
 public class GoalManager
 {
-    private List<Goal> _goals;
+    private readonly List<Goal> _goals;
     private int _score;
 
     public GoalManager()
     {
         _goals = new List<Goal>();
         _score = 0;
+    }
+
+    public int GetScore()
+    {
+        return _score;
+    }
+
+    public IReadOnlyList<Goal> GetGoals()
+    {
+        return _goals;
+    }
+
+    public void AddGoal(Goal goal)
+    {
+        _goals.Add(goal);
     }
 
     public void Start()
@@ -29,41 +44,31 @@ public class GoalManager
             Console.WriteLine("  5. Record Event");
             Console.WriteLine("  6. Quit");
 
-            Console.Write(
-                "Select a choice from the menu: "
-            );
+            choice = ConsoleInput.ReadLine("Select a choice from the menu: ").Trim();
 
-            choice = Console.ReadLine();
-
-            if (choice == "1")
+            switch (choice)
             {
-                CreateGoal();
-            }
-            else if (choice == "2")
-            {
-                ListGoalDetails();
-            }
-            else if (choice == "3")
-            {
-                SaveGoals();
-            }
-            else if (choice == "4")
-            {
-                LoadGoals();
-            }
-            else if (choice == "5")
-            {
-                RecordEvent();
-            }
-            else if (choice == "6")
-            {
-                Console.WriteLine("Goodbye!");
-            }
-            else
-            {
-                Console.WriteLine(
-                    "Please enter a valid option."
-                );
+                case "1":
+                    CreateGoal();
+                    break;
+                case "2":
+                    ListGoalDetails();
+                    break;
+                case "3":
+                    SaveGoals();
+                    break;
+                case "4":
+                    LoadGoals();
+                    break;
+                case "5":
+                    RecordEvent();
+                    break;
+                case "6":
+                    Console.WriteLine("Goodbye!");
+                    break;
+                default:
+                    Console.WriteLine("Please enter a valid option.");
+                    break;
             }
         }
     }
@@ -71,10 +76,7 @@ public class GoalManager
     public void DisplayPlayerInfo()
     {
         Console.WriteLine();
-        Console.WriteLine(
-            $"You have {_score} points."
-        );
-
+        Console.WriteLine($"You have {_score} points.");
         Console.WriteLine();
     }
 
@@ -86,99 +88,42 @@ public class GoalManager
         Console.WriteLine("  2. Eternal Goal");
         Console.WriteLine("  3. Checklist Goal");
 
-        Console.Write(
-            "Which type of goal would you like to create? "
-        );
+        int type = ConsoleInput.ReadInt("Which type of goal would you like to create? ", 1, 3);
+        string name = ReadText("What is the name of your goal? ");
+        string description = ReadText("What is a short description of it? ");
+        int points = ConsoleInput.ReadInt("What is the amount of points associated with this goal? ", 0, 1_000_000);
 
-        string type = Console.ReadLine();
-
-        Console.Write(
-            "What is the name of your goal? "
-        );
-
-        string name = Console.ReadLine();
-
-        Console.Write(
-            "What is a short description of it? "
-        );
-
-        string description =
-            Console.ReadLine();
-
-        Console.Write(
-            "What is the amount of points associated with this goal? "
-        );
-
-        int points =
-            int.Parse(Console.ReadLine());
-
-        if (type == "1")
+        if (type == 1)
         {
-            _goals.Add(
-                new SimpleGoal(
-                    name,
-                    description,
-                    points
-                )
-            );
+            _goals.Add(new SimpleGoal(name, description, points));
         }
-
-        else if (type == "2")
+        else if (type == 2)
         {
-            _goals.Add(
-                new EternalGoal(
-                    name,
-                    description,
-                    points
-                )
-            );
+            _goals.Add(new EternalGoal(name, description, points));
         }
-
-        else if (type == "3")
+        else
         {
-            Console.Write(
-                "How many times does this goal need to be accomplished for a bonus? "
-            );
-
-            int target =
-                int.Parse(Console.ReadLine());
-
-            Console.Write(
-                "What is the bonus for accomplishing it that many times? "
-            );
-
-            int bonus =
-                int.Parse(Console.ReadLine());
-
-            _goals.Add(
-                new ChecklistGoal(
-                    name,
-                    description,
-                    points,
-                    target,
-                    bonus
-                )
-            );
+            int target = ConsoleInput.ReadInt("How many times does this goal need to be accomplished for a bonus? ", 1, 10_000);
+            int bonus = ConsoleInput.ReadInt("What is the bonus for accomplishing it that many times? ", 0, 1_000_000);
+            _goals.Add(new ChecklistGoal(name, description, points, target, bonus));
         }
     }
 
     public void ListGoalDetails()
     {
         Console.WriteLine();
-        Console.WriteLine("The goals are:");
+        if (_goals.Count == 0)
+        {
+            Console.WriteLine("You have no goals yet. Create one first.");
+            return;
+        }
 
+        Console.WriteLine("The goals are:");
         for (int i = 0; i < _goals.Count; i++)
         {
             Goal goal = _goals[i];
-
-            string checkbox =
-                goal.IsComplete()
-                ? "[X]"
-                : "[ ]";
-
-            Console.WriteLine(
-                $"{i + 1}. {checkbox} {goal.GetDetailsString()}"
-            );
+            string checkbox = goal.IsComplete() ? "[X]" : "[ ]";
+            Console.WriteLine($"{i + 1}. {checkbox} {goal.GetDetailsString()}");
         }
 
         Console.WriteLine();
@@ -187,170 +132,133 @@ public class GoalManager
     public void RecordEvent()
     {
         Console.WriteLine();
-        Console.WriteLine("The goals are:");
-
-        for (int i = 0; i < _goals.Count; i++)
+        if (_goals.Count == 0)
         {
-            Console.WriteLine(
-                $"{i + 1}. {_goals[i].GetShortName()}"
-            );
-        }
-
-        Console.Write(
-            "Which goal did you accomplish? "
-        );
-
-        int choice =
-            int.Parse(Console.ReadLine()) - 1;
-
-        Goal selectedGoal =
-            _goals[choice];
-
-        if (selectedGoal.IsComplete())
-        {
-            Console.WriteLine(
-                "That goal has already been completed."
-            );
-
+            Console.WriteLine("You have no goals yet. Create one first.");
             return;
         }
 
-        int pointsEarned =
-            selectedGoal.GetPoints();
-
-        bool wasComplete =
-            selectedGoal.IsComplete();
-
-        selectedGoal.RecordEvent();
-
-        if (
-            selectedGoal is ChecklistGoal checklistGoal
-            && !wasComplete
-            && checklistGoal.IsComplete()
-        )
+        Console.WriteLine("The goals are:");
+        for (int i = 0; i < _goals.Count; i++)
         {
-            pointsEarned +=
-                checklistGoal.GetBonus();
+            Console.WriteLine($"{i + 1}. {_goals[i].GetShortName()}");
+        }
+
+        int choice = ConsoleInput.ReadInt("Which goal did you accomplish? ", 1, _goals.Count);
+        int pointsEarned = RecordEvent(choice - 1);
+
+        Console.WriteLine();
+        if (pointsEarned == 0 && _goals[choice - 1].IsComplete())
+        {
+            Console.WriteLine("That goal has already been completed.");
+            return;
+        }
+
+        Console.WriteLine($"Congratulations! You have earned {pointsEarned} points!");
+        Console.WriteLine($"You now have {_score} points.");
+    }
+
+    /// <summary>
+    /// Records progress on the goal at <paramref name="index"/> and returns the
+    /// points earned (including any checklist bonus). Completed goals earn nothing.
+    /// </summary>
+    public int RecordEvent(int index)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(index);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, _goals.Count);
+
+        Goal goal = _goals[index];
+        if (goal.IsComplete())
+        {
+            return 0;
+        }
+
+        goal.RecordEvent();
+        int pointsEarned = goal.GetPoints();
+
+        if (goal is ChecklistGoal checklistGoal && checklistGoal.IsComplete())
+        {
+            pointsEarned += checklistGoal.GetBonus();
         }
 
         _score += pointsEarned;
-
-        Console.WriteLine();
-        Console.WriteLine(
-            $"Congratulations! You have earned {pointsEarned} points!"
-        );
-
-        Console.WriteLine(
-            $"You now have {_score} points."
-        );
+        return pointsEarned;
     }
 
     public void SaveGoals()
     {
-        Console.Write(
-            "What is the filename for the goal file? "
-        );
-
-        string filename =
-            Console.ReadLine();
-
-        using (
-            StreamWriter outputFile =
-                new StreamWriter(filename)
-        )
+        string filename = ConsoleInput.ReadLine("What is the filename for the goal file? ").Trim();
+        try
         {
-            outputFile.WriteLine(_score);
-
-            foreach (Goal goal in _goals)
-            {
-                outputFile.WriteLine(
-                    goal.GetStringRepresentation()
-                );
-            }
+            Save(filename);
+            Console.WriteLine("Goals saved successfully.");
         }
-
-        Console.WriteLine(
-            "Goals saved successfully."
-        );
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            Console.WriteLine($"Could not save the goals: {ex.Message}");
+        }
     }
 
     public void LoadGoals()
     {
-        Console.Write(
-            "What is the filename for the goal file? "
-        );
-
-        string filename =
-            Console.ReadLine();
-
+        string filename = ConsoleInput.ReadLine("What is the filename for the goal file? ").Trim();
         if (!File.Exists(filename))
         {
-            Console.WriteLine(
-                "File not found."
-            );
-
+            Console.WriteLine("File not found.");
             return;
         }
 
-        string[] lines =
-            File.ReadAllLines(filename);
-
-        _score =
-            int.Parse(lines[0]);
-
-        _goals.Clear();
-
-        for (int i = 1; i < lines.Length; i++)
+        try
         {
-            string[] typeParts =
-                lines[i].Split(':', 2);
+            Load(filename);
+            Console.WriteLine("Goals loaded successfully.");
+        }
+        catch (FormatException ex)
+        {
+            Console.WriteLine($"Could not read the goal file: {ex.Message}");
+        }
+    }
 
-            string type =
-                typeParts[0];
+    /// <summary>Writes the score on the first line and one goal per line after it.</summary>
+    public void Save(string filename)
+    {
+        var lines = new List<string> { _score.ToString(System.Globalization.CultureInfo.InvariantCulture) };
+        lines.AddRange(_goals.Select(goal => goal.GetStringRepresentation()));
+        File.WriteAllLines(filename, lines);
+    }
 
-            string[] parts =
-                typeParts[1].Split('|');
-
-            if (type == "SimpleGoal")
-            {
-                _goals.Add(
-                    new SimpleGoal(
-                        parts[0],
-                        parts[1],
-                        int.Parse(parts[2]),
-                        bool.Parse(parts[3])
-                    )
-                );
-            }
-
-            else if (type == "EternalGoal")
-            {
-                _goals.Add(
-                    new EternalGoal(
-                        parts[0],
-                        parts[1],
-                        int.Parse(parts[2])
-                    )
-                );
-            }
-
-            else if (type == "ChecklistGoal")
-            {
-                _goals.Add(
-                    new ChecklistGoal(
-                        parts[0],
-                        parts[1],
-                        int.Parse(parts[2]),
-                        int.Parse(parts[4]),
-                        int.Parse(parts[3]),
-                        int.Parse(parts[5])
-                    )
-                );
-            }
+    /// <summary>Replaces the score and goals with the contents of a saved file.</summary>
+    /// <exception cref="FormatException">The file is not a valid goal file.</exception>
+    public void Load(string filename)
+    {
+        string[] lines = File.ReadAllLines(filename);
+        if (lines.Length == 0 || !int.TryParse(lines[0], out int score))
+        {
+            throw new FormatException("The first line must be the score.");
         }
 
-        Console.WriteLine(
-            "Goals loaded successfully."
-        );
+        var goals = lines.Skip(1)
+            .Where(line => !string.IsNullOrWhiteSpace(line))
+            .Select(GoalFactory.FromStringRepresentation)
+            .ToList();
+
+        _score = score;
+        _goals.Clear();
+        _goals.AddRange(goals);
+    }
+
+    private static string ReadText(string prompt)
+    {
+        while (true)
+        {
+            // The save format uses '|' and ':' as separators, so keep them out of names.
+            string text = ConsoleInput.ReadLine(prompt).Trim().Replace('|', '/');
+            if (text.Length > 0)
+            {
+                return text;
+            }
+
+            Console.WriteLine("Please enter some text.");
+        }
     }
 }

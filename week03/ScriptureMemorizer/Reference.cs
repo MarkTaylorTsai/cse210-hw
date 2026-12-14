@@ -1,12 +1,24 @@
+namespace Cse210.Week03.ScriptureMemorizer;
+
 public class Reference
 {
-    private string _book;
-    private int _chapter;
-    private int _verse;
-    private int _endVerse;
+    private readonly string _book;
+    private readonly int _chapter;
+    private readonly int _verse;
+    private readonly int _endVerse;
+
+    public Reference(string book, int chapter, int verse)
+        : this(book, chapter, verse, verse)
+    {
+    }
 
     public Reference(string book, int chapter, int verse, int endVerse)
     {
+        if (endVerse < verse)
+        {
+            throw new ArgumentOutOfRangeException(nameof(endVerse), "The end verse cannot come before the start verse.");
+        }
+
         _book = book;
         _chapter = chapter;
         _verse = verse;

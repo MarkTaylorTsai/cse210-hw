@@ -1,6 +1,6 @@
-using System;
-using System.Threading;
-using System.Collections.Generic;
+using Cse210.Common;
+
+namespace Cse210.Week05.Mindfulness;
 
 public class Activity
 {
@@ -17,7 +17,7 @@ public class Activity
 
     public void DisplayStartingMessage()
     {
-        Console.Clear();
+        ConsoleInput.Clear();
 
         Console.WriteLine($"Welcome to the {_name}");
         Console.WriteLine();
@@ -25,9 +25,7 @@ public class Activity
         Console.WriteLine(_description);
         Console.WriteLine();
 
-        Console.WriteLine("How long, in seconds, would you like for your session? ");
-
-        _duration = int.Parse(Console.ReadLine());
+        _duration = ConsoleInput.ReadInt("How long, in seconds, would you like for your session? ", 1, 3600);
 
         Console.WriteLine();
         Console.WriteLine("Get ready...");
@@ -37,7 +35,7 @@ public class Activity
         Console.WriteLine();
     }
 
-    public void DisplayEnddingMessage()
+    public void DisplayEndingMessage()
     {
         Console.WriteLine();
         Console.WriteLine("Well done!");
@@ -96,6 +94,16 @@ public class Activity
     }
     public int GetDuration()
     {
-            return _duration;
-    }    
+        return _duration;
+    }
+
+    public string GetName()
+    {
+        return _name;
+    }
+
+    public string GetDescription()
+    {
+        return _description;
+    }
 }

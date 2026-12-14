@@ -1,3 +1,5 @@
+namespace Cse210.Week06.Shapes;
+
 public class Rectangle : Shape
 {
     private double _length;

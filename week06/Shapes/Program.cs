@@ -1,8 +1,8 @@
-using System;
+namespace Cse210.Week06.Shapes;
 
-class Program
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
         List<Shape> shapes = new List<Shape>();
 
@@ -14,11 +14,10 @@ class Program
         shapes.Add(rectangle);
         shapes.Add(circle);
 
-
         foreach (Shape shape in shapes)
         {
             Console.WriteLine($"Color: {shape.GetColor()}");
-            Console.WriteLine($"Area: {shape.GetArea()}");
+            Console.WriteLine($"Area: {shape.GetArea():0.##}");
             Console.WriteLine();
         }
     }

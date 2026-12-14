@@ -1,19 +1,24 @@
+namespace Cse210.Week04.OnlineOrdering;
+
 public class Product
 {
-    private string _name;
-    private string _productId;
-    private double _price;
-    private int _quantity;
+    private readonly string _name;
+    private readonly string _productId;
+    private readonly decimal _price;
+    private readonly int _quantity;
 
-    public Product(string name, string ProductId, double price, int quantity)
+    public Product(string name, string productId, decimal price, int quantity)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(price);
+        ArgumentOutOfRangeException.ThrowIfNegative(quantity);
+
         _name = name;
-        _productId = ProductId;
+        _productId = productId;
         _price = price;
         _quantity = quantity;
     }
 
-    public double GetTotalCost()
+    public decimal GetTotalCost()
     {
         return _price * _quantity;
     }

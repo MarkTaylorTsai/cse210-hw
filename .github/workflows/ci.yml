@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+          cache: true
+          cache-dependency-path: tests/**/packages.lock.json
+
+      - name: Restore
+        run: dotnet restore cse210-ww-student-template.sln --locked-mode
+
+      - name: Check formatting
+        run: dotnet format cse210-ww-student-template.sln --verify-no-changes --no-restore
+
+      - name: Build
+        run: dotnet build cse210-ww-student-template.sln --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test cse210-ww-student-template.sln --configuration Release --no-build --logger "console;verbosity=normal"

@@ -1,3 +1,5 @@
+namespace Cse210.Week05.Homework;
+
 public class WritingAssignment : Assignment
 {
     private string _title;
